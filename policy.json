@@ -1,0 +1,1 @@
+{"users":{"alice":["reader"],"bob":["admin"]},"roles":{"reader":["report:read"],"admin":["report:read","report:delete"]}}
