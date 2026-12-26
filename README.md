@@ -8,20 +8,28 @@ Access-control rules become clearer when permissions, role assignments and denie
 
 The policy evaluator matches a requested permission to the roles assigned to a user, denying unknown assignments or permissions. The audit aggregates decisions. The linter derives effective permissions, unassigned roles, unknown assignments and pairs of roles with identical sets.
 
+### Policy resolution and role linting
+
+Authorization decisions use role membership. The policy linter examines the same definitions for unresolved assignments and duplicate permission sets.
+
 ```mermaid
 flowchart TD
-    A["Role policy and requests"]
-    B["Evaluate authorization decisions"]
-    C["Inspect effective permissions"]
-    D["Access and policy audit"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Users, role definitions and access requests"] --> B["Resolve requested user's roles"]
+    B --> C{"Permission present in a defined role?"}
+    C -->|Yes| D["Allow request"]
+    C -->|No| E["Deny request"]
+    D --> F["Decision counts"]
+    E --> F
+    A --> G["Iterate assigned roles for every user"]
+    G --> H{"Role defined?"}
+    H -->|No| I["Record unknown assignment"]
+    H -->|Yes| J["Accumulate effective permissions"]
+    I --> K["Membership inventory"]
+    J --> K
+    K --> L["Find unassigned and duplicate roles"]
+    L --> M["Policy audit"]
+    F --> M
 ```
-
-The two branches use the same input. `policy_linter.py` contributes its own findings to the report assembled by `access_audit.py`, so the results can be inspected side by side.
 
 ## Getting started
 
