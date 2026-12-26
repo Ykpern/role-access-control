@@ -1,0 +1,43 @@
+{
+  "policy": {
+    "users": {
+      "alice": [
+        "reader"
+      ],
+      "bob": [
+        "admin"
+      ],
+      "eve": [
+        "unknown"
+      ]
+    },
+    "roles": {
+      "reader": [
+        "read"
+      ],
+      "admin": [
+        "read",
+        "delete"
+      ],
+      "unused": []
+    }
+  },
+  "requests": [
+    {
+      "user": "alice",
+      "permission": "read"
+    },
+    {
+      "user": "alice",
+      "permission": "delete"
+    },
+    {
+      "user": "bob",
+      "permission": "delete"
+    },
+    {
+      "user": "eve",
+      "permission": "read"
+    }
+  ]
+}
